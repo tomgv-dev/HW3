@@ -74,7 +74,33 @@ public class Polynomial {
 	 */
 	public void setCoefficient(int n, double c) {
 		// TODO (Question 2): implement
+		if (n >= this.coefficients.length) {
+			if (c == 0.0) {
+				return;
+			}
+			this.coefficients = copyArray(this.coefficients, n + 1);
+			this.coefficients[n] = c;
+		} else {
+			this.coefficients[n] = c;
+			if (n == this.coefficients.length - 1 && c == 0.0 && this.coefficients.length > 1) {
+				int newDegree = findDegree(this.coefficients);
+				this.coefficients = copyArray(this.coefficients, newDegree + 1);
+			}
+		}
 	}
+
+
+	// helper method----------------------
+	private static double[] copyArray(double[] source, int newLength) {
+		double[] result = new double[newLength];
+		int limit = Math.min(source.length, newLength);
+		for (int i = 0; i < limit; i++) {
+			result[i] = source[i];
+		}
+		return result;
+	}
+	//------------------------------------
+
 
 	/*
 	 * Adds the given polynomial to this polynomial, and returns the sum as a new polynomial.
