@@ -172,6 +172,11 @@ public class Polynomial {
 	 */
 	public boolean isExtrema(double x) {
 		// TODO (Question 6): implement
-		return false;
+		Polynomial firstDerivative = this.getFirstDerivation();
+		if (firstDerivative.computePolynomial(x) != 0.0) {
+			return false;
+		}
+		Polynomial secondDerivative = firstDerivative.getFirstDerivation();
+		return secondDerivative.computePolynomial(x) != 0.0;
 	}
 }
