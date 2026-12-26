@@ -155,7 +155,14 @@ public class Polynomial {
 	 */
 	public Polynomial getFirstDerivation() {
 		// TODO (Question 5): implement
-		return null;
+		if (this.coefficients.length == 1) {
+			return new Polynomial();
+		}
+		double[] derivCoeffs = new double[this.coefficients.length - 1];
+		for (int i = 1; i < this.coefficients.length; i++) {
+			derivCoeffs[i - 1] = i * this.coefficients[i];
+		}
+		return new Polynomial(derivCoeffs);
 	}
 
 	/*
