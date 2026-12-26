@@ -139,7 +139,11 @@ public class Polynomial {
 	 */
 	public double computePolynomial(double x) {
 		// TODO (Question 4): implement
-		return 0.0;
+		double result = 0.0;
+		for (int i = this.coefficients.length - 1; i >= 0; i--) {
+			result = result * x + this.coefficients[i];
+		}
+		return result;
 	}
 
 	/*
