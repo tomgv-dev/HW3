@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import java.util.HashMap;
+
 public class CollectionsExercise {
 
 	/*
@@ -12,7 +14,32 @@ public class CollectionsExercise {
 	 */
 	public static Map<Character, Integer> processDicts(List<Map<Character, Set<String>>> mapsList) { // Question 14
 		// TODO: implement
-		return null;
+		Map<Character, Integer> result = new HashMap<>();
+		Map<Character, Map<String, Integer>> stringCounts = new HashMap<>();
+
+		for (Map<Character, Set<String>> dict : mapsList) {
+			for (Map.Entry<Character, Set<String>> entry : dict.entrySet()) {
+				Character c = entry.getKey();
+				Map<String, Integer> countsForChar = stringCounts.get(c);
+				if (countsForChar == null) {
+					countsForChar = new HashMap<>();
+					stringCounts.put(c, countsForChar);
+					result.put(c, 0);
+				}
+
+				int maxCount = result.get(c);
+				for (String s : entry.getValue()) {
+					int newCount = countsForChar.getOrDefault(s, 0) + 1;
+					countsForChar.put(s, newCount);
+					if (newCount > maxCount) {
+						maxCount = newCount;
+					}
+				}
+				result.put(c, maxCount);
+			}
+		}
+
+		return result;
 	}
 
 	/*
