@@ -5,6 +5,9 @@ import java.util.Map;
 import java.util.Set;
 
 import java.util.HashMap;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 
 public class CollectionsExercise {
 
@@ -49,6 +52,19 @@ public class CollectionsExercise {
 	 */
 	public static List<Integer> weirdSort(List<Integer> lst, int p) { // Question 15
 		// TODO: implement
-		return null;
+		List<Integer> result = new ArrayList<>(lst);
+		Comparator<Integer> comparator = new Comparator<Integer>() {
+			@Override
+			public int compare(Integer a, Integer b) {
+				int remA = a % p;
+				int remB = b % p;
+				if (remA == remB) {
+					return 0;
+				}
+				return Double.compare(Math.cos(remA), Math.cos(remB));
+			}
+		};
+		Collections.sort(result, comparator);
+		return result;
 	}
 }
